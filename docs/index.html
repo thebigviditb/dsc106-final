@@ -8,16 +8,26 @@
 </head>
 <body>
   <header>
-    <p class="kicker">DSC 106 Final Project · Initial prototype · Team 59</p>
+    <p class="kicker">DSC 106 Final Project · Team 59</p>
     <h1>120 Years of the Olympics</h1>
     <p class="lede">In 1896, 176 athletes from 12 countries went to Athens, and none of them were women.
       By Rio 2016 there were 11,179 athletes from 207 countries, and 45% of them were women.
-      Who joined the Games, and when, and who wins the medals?</p>
+      The Games opened up to the whole world. Did the medals follow?</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#growth"><b>1</b> The world showed up</a>
+      <a href="#spread"><b>2</b> The medals did not</a>
+      <a href="#bodies"><b>3</b> So athletes specialized</a>
+      <a href="#takeaways"><b>4</b> Takeaways</a>
+    </nav>
   </header>
 
   <main>
     <section class="viz" id="growth">
+      <p class="part">Part 1 · And the world showed up</p>
       <h2>Who goes to the Games</h2>
+      <p class="story">The early Olympics were a small meet for Europe and the United States. Almost every Games since
+        has brought more countries and more women, and the dips are not random: they are wars, the cost of travel,
+        and boycotts. Switch the measure to see each one.</p>
       <p class="note">Each point is one Games. Hover for details.</p>
       <div class="controls">
         <div class="seg" role="group" aria-label="Measure">
@@ -33,31 +43,117 @@
       <div class="chart" id="growth-chart"></div>
     </section>
 
+    <section class="viz" id="spread">
+      <p class="part">Part 2 · But the medals did not follow</p>
+      <h2>Most countries go home with nothing</h2>
+      <p class="story">In Rio, 207 countries competed and only 86 of them won a single medal. The ten biggest winners
+        still took more than half of all medals. That share has fallen since the 1980s, but the field grew far faster
+        than the list of winners.</p>
+      <p class="note">Hover a Games for the numbers.</p>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Spread measure">
+          <button data-sm="nations" class="on">Countries that won a medal</button>
+          <button data-sm="top10">Top 10's share of medals</button>
+        </div>
+        <div class="seg" role="group" aria-label="Spread season">
+          <button data-ss="Summer" class="on">Summer</button>
+          <button data-ss="Winter">Winter</button>
+        </div>
+      </div>
+      <div class="chart" id="spread-chart"></div>
+    </section>
+
     <section class="viz" id="medals">
       <h2>Who wins the medals</h2>
-      <p class="note">Medals per Games. Add countries to compare; click a name to remove it. Team medals count once.</p>
+      <p class="story">Raw medal counts are unfair across a century: Rio handed out more than twice as many medals as
+        Antwerp did in 1920. <b>Share of all medals</b> compares countries on equal terms, and <b>Change since…</b>
+        measures every country against the same Games. Start with a story, or build your own.</p>
+      <div class="controls">
+        <span class="label">Stories:</span>
+        <div class="seg" role="group" aria-label="Medal stories">
+          <button data-preset="coldwar">The Cold War race</button>
+          <button data-preset="oldpowers">The old powers fade</button>
+          <button data-preset="china">China's rise</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Medal measure">
+          <button data-mm="count" class="on">Medals</button>
+          <button data-mm="share">Share of all medals</button>
+          <button data-mm="change">Change since…</button>
+        </div>
+        <div class="seg" role="group" aria-label="Medal season">
+          <button data-ms="Summer" class="on">Summer</button>
+          <button data-ms="Winter">Winter</button>
+        </div>
+      </div>
       <div class="controls">
         <form id="add-country">
           <input id="country-input" list="country-list" placeholder="Add a country…" aria-label="Country" autocomplete="off">
           <datalist id="country-list"></datalist>
           <button type="submit">Add</button>
         </form>
-        <div class="seg" role="group" aria-label="Medal season">
-          <button data-ms="Summer" class="on">Summer</button>
-          <button data-ms="Winter">Winter</button>
-        </div>
         <div id="chips"></div>
       </div>
+      <p class="note" id="medal-note"></p>
       <div class="chart" id="medal-chart"></div>
+      <p class="story-caption" id="medal-caption"></p>
     </section>
 
-    <section class="viz planned">
-      <h2>Coming next</h2>
-      <ul>
-        <li><b>Body types by sport:</b> a height vs. weight scatter plot you can filter by sport, sex and medalists, to see which sports the outliers belong to.</li>
-        <li><b>Compare to any year:</b> hover a year on the medal chart to re-base every country's line to that Games, showing percentage change in medals.</li>
-        <li><b>Stories:</b> annotated views of moments we found in the data, such as the boycotted 1980 and 1984 Games and the Cold War medal race.</li>
-      </ul>
+    <section class="viz" id="bodies">
+      <p class="part">Part 3 · Therefore, athletes specialized</p>
+      <h2>Every sport has its own body</h2>
+      <p class="story">With 200 countries chasing the same medals, being fit is not enough. Each sport now selects for a
+        body built for it, and the gaps keep growing: men's basketball players are 18 cm taller than in 1936, while
+        women gymnasts got shorter. Each grey dot is one athlete since 1960; the coloured dots are the sport you pick.</p>
+      <div class="controls">
+        <span class="label">Try:</span>
+        <div class="seg" role="group" aria-label="Body stories">
+          <button data-bp="Basketball|1">Basketball, men</button>
+          <button data-bp="Gymnastics|0">Gymnastics, women</button>
+          <button data-bp="Volleyball|0">Volleyball, women</button>
+          <button data-bp="Weightlifting|1">Weightlifting, men</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Sex">
+          <button data-sex="0">Women</button>
+          <button data-sex="1" class="on">Men</button>
+        </div>
+        <select id="sport-select" aria-label="Sport"></select>
+        <div class="seg"><label><input type="checkbox" id="medal-only"> Medalists only</label></div>
+      </div>
+      <p class="note">Circles mark each sport's average. Hover one for its numbers, click it to pick that sport.</p>
+      <div class="body-wrap">
+        <div class="chart" id="body-chart"></div>
+        <div class="side">
+          <h3 id="trend-title"></h3>
+          <div class="chart" id="trend-chart"></div>
+          <p class="readout" id="body-readout"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="viz" id="takeaways">
+      <p class="part">Takeaways</p>
+      <h2>What 120 years of results say</h2>
+      <ol class="takeaways">
+        <li><b>The Games opened up.</b> They went from 12 countries and no women in 1896 to 207 countries and 45% women in 2016.</li>
+        <li><b>The medals opened up much less.</b> In Rio, 121 of 207 countries went home with nothing, and the top ten
+          took 53% of the medals. Until 1988 the top ten never took less than 70%.</li>
+        <li><b>Politics moves the medal table.</b> With the US away in 1980, the Soviet Union won 195 medals. With the
+          Soviets away in 1984, the US won 173. No country has won that many at one Games since.</li>
+        <li><b>Winning now takes a specialist.</b> As the field grew, sports pulled apart by body type. Basketball and
+          volleyball players grew 13 to 18 cm taller, while women gymnasts went from about 160 cm in the 1950s to
+          152 to 155 cm since 1980.</li>
+      </ol>
+    </section>
+
+    <section class="viz" id="video" hidden>
+      <h2>Watch the demo</h2>
+      <!-- To show the demo video: remove `hidden` from this section and replace VIDEO_ID below. -->
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Demo video"
+        allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
     </section>
 
     <section class="writeup">
@@ -65,10 +161,10 @@
       <h3>What have we done so far?</h3>
       <p>
         We chose the "120 years of Olympic history" dataset, which has one row per athlete per event from Athens 1896 to Rio 2016.
-        We wrote a Python script that turns its 271,116 rows into two small summary files: one row per Games with athlete, women and country counts, and medals per country per Games.
+        We wrote a Python script that turns its 271,116 rows into small summary files: one row per Games with athlete, women and country counts, medals per country per Games, and athlete heights and weights by sport.
         Two details mattered for accuracy: an athlete entered in several events is counted once per Games, and a team medal (for example, a basketball gold) is counted once rather than once per player.
-        We built the first two interactive D3 charts on this page: participation over time with switchable measures and seasons, and a medal comparison where you choose the countries.
-        We also laid out the page structure and listed the views we plan to add next.
+        We built four interactive D3 views: participation over time, how widely the medals are spread, a medal comparison with fair measures, and a body-type scatter plot by sport.
+        We arranged them as one story, from who comes to the Games, to who wins, to what it now takes to win.
       </p>
       <h3>What will be the most challenging part to design, and why?</h3>
       <p>
@@ -83,6 +179,8 @@
   <footer><p>
     Data: <a href="https://www.kaggle.com/datasets/heesoo37/120-years-of-olympic-history-athletes-and-results">120 years of Olympic history: athletes and results</a> (Kaggle, scraped from sports-reference.com).
     The 1906 Intercalated Games are excluded because the IOC does not recognise them.
+    Countries that no longer exist (the Soviet Union, East and West Germany, the 1992 Unified Team) keep their own lines.
+    Heights and weights are sparse before 1960, so the scatter plot starts in 1960 and the height trends only show Games with at least 10 measured athletes.
   </p></footer>
 
   <div id="tooltip" hidden></div>
